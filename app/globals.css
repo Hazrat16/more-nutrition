@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Palette sampled from the ddt.glb jar texture (lid red, crimson label, leaf green). */
+@theme {
+  --color-brand: #e60000;      /* lid red */
+  --color-brand-dark: #b0102b; /* label crimson */
+  --color-brand-deep: #5a0718; /* label burgundy shadow */
+  --color-leaf: #4caf2a;       /* leaf / label green accent */
+  --color-blush: #ffe1dc;
+  --color-cream: #fff4e6;      /* label lettering */
+  --color-ink: #24060c;
+
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
