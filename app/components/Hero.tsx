@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Jar from "./Jar";
+import { Badge, SketchArrow, Underline } from "./Decorations";
 import { SHOP_URL, STATS } from "./constants";
 
 /*
@@ -26,13 +27,18 @@ export default function Hero() {
             meets
           </span>
           <span className="block text-[clamp(4rem,19vw,7.5rem)] lg:text-[clamp(5rem,8.5vw,8.5rem)]">
-            Protein
+            <span className="relative inline-block">
+              Protein
+              <Underline className="absolute -bottom-[0.12em] left-0 h-[0.18em] w-full text-leaf" />
+            </span>
           </span>
         </h1>
 
         {/* 3D jar */}
-        <div className="h-[52svh] max-h-[480px] min-h-[340px] w-full max-w-sm md:h-[58svh] md:max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[78svh] lg:max-h-[760px] lg:max-w-none">
+        <div className="h-[52svh] max-h-[480px] min-h-[340px] w-full max-w-sm md:h-[58svh] md:max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[78svh] lg:max-h-[760px] lg:max-w-none relative">
           <Jar />
+          <Badge className="absolute right-0 top-[6%] w-24 md:w-28 lg:-right-4 lg:w-32" />
+          <SketchArrow label="Spin me!" className="absolute bottom-[14%] left-0 hidden md:flex lg:-left-8" />
         </div>
 
         {/* Stats */}
