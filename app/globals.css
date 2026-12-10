@@ -321,3 +321,108 @@ body {
   50%  { transform: translate(calc(-0.4 * var(--u)), calc(0.4 * var(--u))) rotate(0.5deg); }
   75%  { transform: translate(calc(0.3 * var(--u)), calc(0.6 * var(--u))) rotate(-0.3deg); }
 }
+
+/* ======================================================================
+   Tablet & mobile (< 1024px): stacked layout.
+   --u is re-based on a 390px phone (1u = 1px at 390) and capped for tablets.
+   ====================================================================== */
+.stage-jar {
+  display: contents;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 390, 1.6px);
+  }
+
+  .stage {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Navbar: socials + Shop all on one row, pills centred underneath */
+  .nav {
+    position: relative;
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "soc shop" "links links";
+    row-gap: calc(14 * var(--u));
+    padding: calc(16 * var(--u)) calc(16 * var(--u)) 0;
+  }
+  .socials { grid-area: soc; }
+  .nav-end { grid-area: shop; }
+  .nav-links { grid-area: links; justify-self: center; gap: calc(8 * var(--u)); }
+  .social { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .social img { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .nav-pill {
+    font-size: calc(20 * var(--u));
+    line-height: calc(19 * var(--u));
+    padding: calc(3 * var(--u)) calc(10 * var(--u)) calc(4 * var(--u));
+  }
+  .btn { height: calc(36 * var(--u)); }
+  .btn-icon { width: calc(36 * var(--u)); }
+  .btn-label { font-size: calc(26 * var(--u)); padding: 0 calc(13 * var(--u)); }
+
+  /* Logo + CTA flow in the column */
+  .stage-logo,
+  .stage-cta {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+  .stage-logo { width: calc(340 * var(--u)); max-width: 90%; margin-top: calc(28 * var(--u)); }
+  .stage-cta { margin-top: calc(22 * var(--u)); }
+
+  /* Headline block sits below the jar */
+  .stage-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    order: 3;
+    width: 100%;
+    margin-top: calc(28 * var(--u));
+    padding: 0 calc(16 * var(--u));
+  }
+  .stage-heading { font-size: calc(84 * var(--u)); letter-spacing: calc(-0.5 * var(--u)); }
+  .stage-sub { width: calc(330 * var(--u)); max-width: 100%; font-size: calc(22 * var(--u)); margin-top: calc(18 * var(--u)); }
+  .stage-subline { width: calc(110 * var(--u)); margin: calc(-4 * var(--u)) auto 0 calc(50% + 40 * var(--u)); }
+
+  /* Jar area becomes its own box; children position inside it */
+  .stage-jar {
+    display: block;
+    position: relative;
+    order: 2;
+    width: calc(390 * var(--u));
+    height: calc(465 * var(--u));
+    margin-top: calc(16 * var(--u));
+  }
+  .stage-ring   { left: calc(35 * var(--u)); top: calc(60 * var(--u)); width: calc(320 * var(--u)); height: calc(360 * var(--u)); }
+  .stage-canvas { left: calc(50 * var(--u)); top: calc(10 * var(--u)); width: calc(290 * var(--u)); height: calc(360 * var(--u)); }
+  .stage-deco-text  { left: calc(12 * var(--u)); top: calc(6 * var(--u)); width: calc(100 * var(--u)); }
+  .stage-deco-arrow { left: calc(18 * var(--u)); top: calc(54 * var(--u)); width: calc(30 * var(--u)); }
+
+  .fact { width: calc(96 * var(--u)); height: calc(96 * var(--u)); gap: calc(3 * var(--u)); }
+  .fact:nth-child(1) { left: calc(38 * var(--u));  top: calc(315 * var(--u)); }
+  .fact:nth-child(2) { left: calc(147 * var(--u)); top: calc(365 * var(--u)); }
+  .fact:nth-child(3) { left: calc(256 * var(--u)); top: calc(315 * var(--u)); }
+  .fact-number { font-size: calc(36 * var(--u)); }
+  .fact-unit { font-size: calc(21 * var(--u)); }
+  .fact-text { font-size: calc(14 * var(--u)); }
+
+  /* Marquee: drawn wider than the screen so the arch and text stay readable */
+  .stage-marquee {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    order: 3;
+    flex-shrink: 0;
+    width: calc(860 * var(--u));
+    height: auto;
+    aspect-ratio: 1440 / 442;
+    margin-top: calc(12 * var(--u));
+  }
+}

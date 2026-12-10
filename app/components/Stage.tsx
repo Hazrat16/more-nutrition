@@ -17,6 +17,9 @@ export default function Stage() {
       <img className="stage-logo" src="/brand/more-logo.svg" alt="More" width={901} height={304} />
       <PillButton href={SHOP_URL} className="stage-cta">Buy now</PillButton>
 
+      {/* Jar area. `display: contents` on desktop (children position against the stage);
+          its own positioned box on tablet/mobile. */}
+      <div className="stage-jar">
       {/* White ring behind the jar */}
       <svg className="stage-ring" viewBox="0 0 729 816" fill="none" aria-hidden="true">
         <ellipse cx="364.5" cy="408" rx="350" ry="393" stroke="#fff" strokeWidth="14.5" />
@@ -40,6 +43,7 @@ export default function Stage() {
           </li>
         ))}
       </ul>
+      </div>
 
       <div className="stage-copy">
         <h1 className="stage-heading">
