@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
-/* Palette sampled from the ddt.glb jar texture (lid red, crimson label, leaf green). */
+/*
+ * Brand colours: the reference's green palette re-mapped to the ddt.glb jar.
+ *   reference stage  #b6cba5 -> --red    (jar lid red, softened)
+ *   reference dark   #335c30 -> --dark   (label burgundy)
+ *   reference band   #214a1e -> --band   (deepest label shadow)
+ *   reference pale   #e8efe4 -> --pale   (label cream, warmed)
+ */
 @theme {
-  --color-brand: #e60000;      /* lid red */
-  --color-brand-dark: #b0102b; /* label crimson */
-  --color-brand-deep: #5a0718; /* label burgundy shadow */
-  --color-leaf: #4caf2a;       /* leaf / label green accent */
-  --color-blush: #ffe1dc;
-  --color-cream: #fff4e6;      /* label lettering */
-  --color-ink: #24060c;
+  --color-red: #e4252b;
+  --color-dark: #5a0718;
+  --color-band: #3e0410;
+  --color-pale: #fce6e3;
 
-  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-dm-sans), Arial, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --font-display: var(--font-barlow), "Arial Narrow", Arial, sans-serif;
+}
 
-  --animate-marquee: marquee 22s linear infinite;
-  --animate-spin-slow: spin 14s linear infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+:root {
+  /* Design unit: 1u = 1px on a 1440px-wide screen; scales with the viewport. */
+  --u: calc(min(100vw, 1920px) / 1440);
 }
 
 html {
@@ -28,31 +26,151 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
+  background: var(--color-pale);
+  color: var(--color-dark);
+  font-family: var(--font-display);
 }
 
-/* Underline "draws itself" after the headline lands. Needs pathLength="1" on each path. */
-.draw-in path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.9s 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+/* ---------- Stage (hero) ---------- */
+.stage {
+  position: relative;
+  min-height: calc(1441 * var(--u));
+  background: var(--color-red);
+  overflow: hidden;
 }
-.draw-in path + path {
-  animation-delay: 0.95s;
+
+/* Fine film grain over the flat colour, like the reference. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: calc(40 * var(--u)) calc(40 * var(--u)) 0;
+}
+
+.socials {
+  display: flex;
+  gap: calc(5 * var(--u));
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: 50%;
+  background: var(--color-pale);
+  transition: transform 0.2s;
+}
+.social:hover {
+  transform: scale(1.08);
+}
+.social img {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.nav-links {
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+
+.nav-pill {
+  display: block;
+  padding: calc(3.19 * var(--u)) calc(11.19 * var(--u)) calc(5.31 * var(--u));
+  border-radius: 50px;
+  background: rgb(90 7 24 / 0.2);
+  color: #fff;
+  font-size: calc(25 * var(--u));
+  font-weight: 500;
+  line-height: calc(23 * var(--u));
+  letter-spacing: calc(-0.75 * var(--u));
+  transition: background 0.2s;
+}
+.nav-pill:hover {
+  background: rgb(90 7 24 / 0.4);
+}
+
+.nav-end {
+  justify-self: end;
+}
+
+/* ---------- Pill button: round arrow + label ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: calc(40 * var(--u));
+  color: #fff;
+}
+.btn-icon,
+.btn-label {
+  height: 100%;
+  background: var(--color-dark);
+  border-radius: 999px;
+  transition: transform 0.25s;
+}
+.btn-icon {
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--u));
+}
+.btn-icon svg {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+}
+.btn-label {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(15 * var(--u));
+  font-size: calc(32 * var(--u));
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: calc(-0.64 * var(--u));
+}
+.btn:hover .btn-icon {
+  transform: rotate(45deg);
+}
+.btn.is-white {
+  color: var(--color-dark);
+}
+.btn.is-white .btn-icon,
+.btn.is-white .btn-label {
+  background: #fff;
+}
+
+/* ---------- Logo + CTA ---------- */
+.stage-logo {
+  position: absolute;
+  left: 50%;
+  top: calc(74 * var(--u));
+  width: calc(900 * var(--u));
+  transform: translateX(-50%);
+}
+
+.stage-cta {
+  position: absolute;
+  left: 50%;
+  top: calc(410 * var(--u));
+  transform: translateX(-50%);
+  z-index: 5;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-spin-slow {
-    animation: none;
-  }
-  .draw-in path {
-    animation: none;
-    stroke-dashoffset: 0;
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
