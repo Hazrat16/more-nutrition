@@ -73,14 +73,19 @@ body {
   height: calc(40 * var(--u));
   border-radius: 50%;
   background: var(--color-pale);
-  transition: transform 0.2s;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
 }
 .social:hover {
-  transform: scale(1.08);
+  transform: translateY(calc(-3 * var(--u))) rotate(-8deg) scale(1.1);
+  background: #fff;
 }
 .social img {
   width: calc(24 * var(--u));
   height: calc(24 * var(--u));
+  transition: transform 0.3s;
+}
+.social:hover img {
+  transform: scale(1.1);
 }
 
 .nav-links {
@@ -100,8 +105,13 @@ body {
   letter-spacing: calc(-0.75 * var(--u));
   transition: background 0.2s;
 }
+.nav-pill {
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
 .nav-pill:hover {
-  background: rgb(90 7 24 / 0.4);
+  background: #fff;
+  color: var(--color-dark);
+  transform: translateY(calc(-2 * var(--u)));
 }
 
 .nav-end {
@@ -123,13 +133,32 @@ body {
   transition: transform 0.25s;
 }
 .btn-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: calc(40 * var(--u));
+  overflow: hidden;
 }
-.btn-icon svg {
+.btn-arrow {
+  grid-area: 1 / 1;
   width: calc(10 * var(--u));
   height: calc(10 * var(--u));
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.btn-arrow.is-next {
+  transform: translate(-200%, 200%);
+}
+.btn:hover .btn-arrow {
+  transform: translate(200%, -200%);
+}
+.btn:hover .btn-arrow.is-next {
+  transform: translate(0, 0);
+}
+.btn:hover .btn-icon {
+  transform: scale(1.08);
+}
+.btn:hover .btn-label {
+  transform: translateX(calc(2 * var(--u)));
 }
 .btn-label {
   display: flex;
@@ -139,9 +168,6 @@ body {
   font-weight: 500;
   line-height: 0.8;
   letter-spacing: calc(-0.64 * var(--u));
-}
-.btn:hover .btn-icon {
-  transform: rotate(45deg);
 }
 .btn.is-white {
   color: var(--color-dark);
@@ -158,6 +184,25 @@ body {
   top: calc(74 * var(--u));
   width: calc(900 * var(--u));
   transform: translateX(-50%);
+}
+.stage-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Page-load intro: red cover over the page, logo above it until it lands. */
+.intro-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--color-red);
+}
+.stage-logo.is-intro {
+  z-index: 60;
+}
+/* Hidden until the intro animation reveals it (prevents a flash in the final spot). */
+.stage-logo.is-intro img {
+  clip-path: inset(100% 0 0 0);
 }
 
 .stage-cta {

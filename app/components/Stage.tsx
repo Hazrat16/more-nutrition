@@ -2,6 +2,7 @@
 import Navbar from "./Navbar";
 import PillButton from "./PillButton";
 import Jar from "./Jar";
+import IntroLogo from "./IntroLogo";
 import CurvedMarquee from "./CurvedMarquee";
 import { SHOP_URL, STATS } from "./constants";
 
@@ -14,7 +15,7 @@ export default function Stage() {
     <section className="stage" id="top">
       <Navbar />
 
-      <img className="stage-logo" src="/brand/more-logo.svg" alt="More" width={901} height={304} />
+      <IntroLogo />
       <PillButton href={SHOP_URL} className="stage-cta">Buy now</PillButton>
 
       {/* Jar area. `display: contents` on desktop (children position against the stage);
