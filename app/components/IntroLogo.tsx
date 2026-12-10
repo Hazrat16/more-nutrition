@@ -21,10 +21,8 @@ export default function IntroLogo() {
     const img = wrap?.querySelector("img");
     if (!wrap || !img || !cover.current) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
+    // Reduced motion: CSS hides the cover and shows the logo in place; nothing to animate.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     window.scrollTo(0, 0);
     document.documentElement.style.overflow = "hidden"; // no scrolling during the intro

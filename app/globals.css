@@ -218,6 +218,13 @@ body {
     animation: none !important;
     transition: none !important;
   }
+  /* No intro: no cover, logo shown in place. */
+  .intro-cover {
+    display: none;
+  }
+  .stage-logo.is-intro img {
+    clip-path: none;
+  }
 }
 
 /* ---------- Jar area (left half) ---------- */
