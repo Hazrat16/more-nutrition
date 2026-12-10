@@ -33,9 +33,26 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Underline "draws itself" after the headline lands. Needs pathLength="1" on each path. */
+.draw-in path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.draw-in path + path {
+  animation-delay: 0.95s;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-spin-slow {
     animation: none;
+  }
+  .draw-in path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

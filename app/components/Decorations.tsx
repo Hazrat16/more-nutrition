@@ -8,15 +8,17 @@ export function Underline({ className = "" }: { className?: string }) {
       fill="none"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={className}
+      className={`draw-in ${className}`}
     >
       <path
+        pathLength={1}
         d="M4 16C60 6 130 4 200 8c32 2 62 5 94 2"
         stroke="currentColor"
         strokeWidth="7"
         strokeLinecap="round"
       />
       <path
+        pathLength={1}
         d="M40 20c50-6 120-8 200-4"
         stroke="currentColor"
         strokeWidth="4"
@@ -60,7 +62,6 @@ export function SketchArrow({ label, className = "" }: { label: string; classNam
           stroke="currentColor"
           strokeWidth="3.5"
           strokeLinecap="round"
-          strokeDasharray="1 0"
         />
         <path
           d="M88 44l16 12-18 8"
