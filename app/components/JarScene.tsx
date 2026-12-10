@@ -34,10 +34,15 @@ function Jar({ reduceMotion }: { reduceMotion: boolean }) {
     if (!g) return;
     // 0 at the top of the page, 1 after scrolling one screen height.
     const p = reduceMotion ? 0 : Math.min(window.scrollY / window.innerHeight, 1.5);
-    const targetY = FRONT + p * TURN + state.pointer.x * 0.25;
-    const targetX = TIP_START + (TIP_END - TIP_START) * p - state.pointer.y * 0.08;
+    // Idle motion: a slow sway and a gentle bob, always running.
+    const t = reduceMotion ? 0 : state.clock.elapsedTime;
+    const sway = Math.sin(t * 0.8) * 0.35;
+    const bob = Math.sin(t * 1.3) * 0.06;
+    const targetY = FRONT + sway + p * TURN + state.pointer.x * 0.25;
+    const targetX = TIP_START + (TIP_END - TIP_START) * p + bob - state.pointer.y * 0.08;
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 5, delta);
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetX, 5, delta);
+    g.position.y = reduceMotion ? 0 : Math.sin(t * 1.1) * 0.08;
   });
 
   return (

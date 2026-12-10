@@ -2,6 +2,7 @@
 import Navbar from "./Navbar";
 import PillButton from "./PillButton";
 import Jar from "./Jar";
+import CurvedMarquee from "./CurvedMarquee";
 import { SHOP_URL, STATS } from "./constants";
 
 /**
@@ -25,8 +26,8 @@ export default function Stage() {
         <Jar />
       </div>
 
-      <img className="stage-deco-text" src="/brand/real-matcha.svg" alt="Real Matcha, Original Taste" />
-      <img className="stage-deco-arrow" src="/brand/sketch-arrow.svg" alt="" />
+      <img className="stage-deco-text wiggle" src="/brand/real-matcha.svg" alt="Real Matcha, Original Taste" />
+      <img className="stage-deco-arrow wiggle" src="/brand/sketch-arrow.svg" alt="" />
 
       <ul aria-label="Nutrition facts">
         {STATS.map((s) => (
@@ -50,8 +51,10 @@ export default function Stage() {
           Our More Protein Iced Matcha Latte blends matcha with protein and
           glucomannan, a natural fiber that supports weight loss.
         </p>
-        <img className="stage-subline" src="/brand/subline.svg" alt="" />
+        <img className="stage-subline wiggle" src="/brand/subline.svg" alt="" />
       </div>
+
+      <CurvedMarquee />
     </section>
   );
 }
