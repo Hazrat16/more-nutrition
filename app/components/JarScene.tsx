@@ -2,17 +2,18 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  ContactShadows,
-  Environment,
-  Float,
-  Lightformer,
-  useGLTF,
-} from "@react-three/drei";
+import { Environment, Lightformer, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 const MODEL_URL = "/models/ddt.glb";
-const TARGET_HEIGHT = 2.6; // world units the jar is scaled to
+const TARGET_HEIGHT = 2.05; // world units; ~440px tall in the 661px-high canvas, like the reference
+
+// Pose of the jar, matching the reference: leaning right, turning and tipping as you scroll.
+const LEAN = -0.27;                 // z tilt (clockwise)
+const TIP_START = 0.22;             // x tilt at the top of the page (lid visible)
+const TIP_END = -0.45;              // x tilt once scrolled past the hero (base visible)
+const TURN = Math.PI * 0.6;         // y turn across the hero scroll
+const FRONT = -3.3;                 // y angle that shows the "Jam Cherry" front of the label
 
 function Jar({ reduceMotion }: { reduceMotion: boolean }) {
   const { scene } = useGLTF(MODEL_URL);
@@ -31,19 +32,20 @@ function Jar({ reduceMotion }: { reduceMotion: boolean }) {
   useFrame((state, delta) => {
     const g = group.current;
     if (!g) return;
-    // Scroll drives a spin; idle time adds a slow turn; the pointer adds tilt.
-    // With reduced motion only the pointer moves it.
-    const scrollSpin = reduceMotion ? 0 : (window.scrollY / window.innerHeight) * Math.PI;
-    const idle = reduceMotion ? 0 : state.clock.elapsedTime * 0.25;
-    const targetY = -0.4 + idle + scrollSpin + state.pointer.x * 0.35;
-    const targetX = -state.pointer.y * 0.12;
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 4, delta);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetX, 4, delta);
+    // 0 at the top of the page, 1 after scrolling one screen height.
+    const p = reduceMotion ? 0 : Math.min(window.scrollY / window.innerHeight, 1.5);
+    const targetY = FRONT + p * TURN + state.pointer.x * 0.25;
+    const targetX = TIP_START + (TIP_END - TIP_START) * p - state.pointer.y * 0.08;
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 5, delta);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetX, 5, delta);
   });
 
   return (
-    <group ref={group} scale={scale}>
-      <primitive object={model} />
+    // Outer group holds the fixed lean; inner group animates.
+    <group rotation-z={LEAN}>
+      <group ref={group} scale={scale}>
+        <primitive object={model} />
+      </group>
     </group>
   );
 }
@@ -75,21 +77,14 @@ export default function JarScene() {
       <Canvas
         frameloop={inView ? "always" : "never"}
         dpr={[1, 2]}
-        camera={{ position: [0, 0.2, 5.4], fov: 35 }}
+        camera={{ position: [0, 0, 5.6], fov: 35 }}
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
-        className="!touch-pan-y"
         aria-label="3D jar, turns as you scroll and follows your pointer"
       >
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[3, 5, 4]} intensity={1.4} />
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[3, 5, 4]} intensity={1.3} />
         <Suspense fallback={null}>
-          <Float
-            speed={reduceMotion ? 0 : 1.6}
-            rotationIntensity={0.15}
-            floatIntensity={reduceMotion ? 0 : 0.5}
-          >
-            <Jar reduceMotion={reduceMotion} />
-          </Float>
+          <Jar reduceMotion={reduceMotion} />
           {/* Built-in light rig: no remote HDR, works offline. */}
           <Environment resolution={256}>
             <Lightformer intensity={2} position={[0, 4, -6]} scale={[10, 4, 1]} />
@@ -98,14 +93,6 @@ export default function JarScene() {
             <Lightformer intensity={1.5} position={[0, 0, 6]} scale={[4, 4, 1]} />
           </Environment>
         </Suspense>
-        <ContactShadows
-          position={[0, -1.55, 0]}
-          opacity={0.5}
-          scale={5}
-          blur={2.4}
-          far={2.5}
-          color="#5a0718"
-        />
       </Canvas>
     </div>
   );

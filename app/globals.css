@@ -174,3 +174,115 @@ body {
     transition: none !important;
   }
 }
+
+/* ---------- Jar area (left half) ---------- */
+.stage-ring {
+  position: absolute;
+  left: calc(68 * var(--u));
+  top: calc(510 * var(--u));
+  width: calc(729 * var(--u));
+  height: calc(816 * var(--u));
+  pointer-events: none;
+}
+
+.stage-canvas {
+  position: absolute;
+  left: calc(211 * var(--u));
+  top: calc(423 * var(--u));
+  width: calc(597 * var(--u));
+  height: calc(661 * var(--u));
+  z-index: 2;
+}
+
+.stage-deco-text {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: calc(523 * var(--u));
+  width: calc(143 * var(--u));
+  z-index: 3;
+}
+.stage-deco-arrow {
+  position: absolute;
+  left: calc(48 * var(--u));
+  top: calc(591 * var(--u));
+  width: calc(45 * var(--u));
+  z-index: 3;
+}
+
+.fact {
+  position: absolute;
+  z-index: 3;
+  width: calc(140 * var(--u));
+  height: calc(140 * var(--u));
+  border-radius: 100%;
+  background: var(--color-pale);
+  color: var(--color-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--u));
+}
+.fact:nth-child(1) { left: calc(228 * var(--u)); top: calc(514 * var(--u)); }
+.fact:nth-child(2) { left: calc(110 * var(--u)); top: calc(612 * var(--u)); }
+.fact:nth-child(3) { left: calc(40 * var(--u));  top: calc(748 * var(--u)); }
+
+.fact-figure {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(1 * var(--u));
+  font-weight: 600;
+}
+.fact-number {
+  font-size: calc(52 * var(--u));
+  line-height: 0.7;
+  letter-spacing: calc(-1.56 * var(--u));
+}
+.fact-unit {
+  font-size: calc(30 * var(--u));
+  line-height: 0.7;
+  letter-spacing: calc(-0.9 * var(--u));
+  text-transform: uppercase;
+}
+.fact-text {
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: calc(-0.6 * var(--u));
+}
+
+/* ---------- Headline block (right) ---------- */
+.stage-copy {
+  position: absolute;
+  left: calc(845 * var(--u));
+  top: calc(490 * var(--u));
+  width: calc(555 * var(--u));
+  text-align: center;
+  color: var(--color-dark);
+  z-index: 3;
+}
+.stage-heading {
+  font-size: calc(112 * var(--u));
+  font-weight: 600;
+  line-height: 0.73;
+  letter-spacing: calc(-1 * var(--u));
+  text-transform: uppercase;
+}
+.stage-heading span {
+  display: block;
+}
+.stage-heading .is-white {
+  color: #fff;
+}
+.stage-sub {
+  width: calc(440 * var(--u));
+  margin: calc(28 * var(--u)) auto 0;
+  font-size: calc(30 * var(--u));
+  line-height: 0.92;
+  letter-spacing: calc(-0.9 * var(--u));
+}
+.stage-subline {
+  display: block;
+  width: calc(150 * var(--u));
+  margin: calc(-8 * var(--u)) 0 0 calc(303 * var(--u)); /* x 1148 in the reference */
+}
